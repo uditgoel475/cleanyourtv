@@ -81,6 +81,11 @@ The launcher's own page has these rows, top to bottom:
 - **Wallpaper**: one picture from the theme's collection (or its `wallpaper.jpg`), **None**, or **Theme
   default**. A pick holds that picture and stops the rotation until you choose Theme default, press
   Follow theme, or push the theme again.
+- **Wallpaper arrows** On or Off, and **Wallpaper changes** every 5, 15, 30 or 60 minutes (each click steps
+  to the next), both only when the theme has more than one picture (`wallpaper_slider` and
+  `wallpaper_rotation_minutes` in a theme).
+- **Greeting name**: the name after the greeting, typed with the TV's keyboard; empty leaves the greeting as it
+  is (`greeting_name` in a theme).
 - **Animations** on or off, and **Advanced effects** (tile lift, icon zoom and smooth ambient-colour
   transitions; they may use more memory) once animations are on.
 - **Open on start**, only with `open_on_start_choice`: Off, or an app that opens instead of Home the first

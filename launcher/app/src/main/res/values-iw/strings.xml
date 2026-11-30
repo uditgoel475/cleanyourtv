@@ -50,6 +50,12 @@
     <string name="native_settings">הגדרות היצרן</string>
     <string name="columns_label">אפליקציות בשורה</string>
     <string name="dock_opacity_label">עוצמת הרקע בשורת המועדפים</string>
+    <string name="wallpaper_slider_state">חיצי טפט: %1$s</string>
+    <string name="rotation_state">החלפת טפט: %1$s</string>
+    <string name="rotation_every">כל %1$d דקות</string>
+    <string name="greeting_name_label">שם בברכה</string>
+    <string name="greeting_name_state">שם בברכה: %1$s</string>
+    <string name="quick_play_store">Play Store</string>
     <string name="animations_state">הנפשות: %1$s</string>
     <string name="advanced_effects">אפקטים מתקדמים</string>
     <string name="advanced_effects_state">אפקטים מתקדמים: %1$s</string>

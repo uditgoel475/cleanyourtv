@@ -10,8 +10,8 @@ Archive change: **$ARGUMENTS**
 Finalizes a change created by `/ai-sdlc/change`. It folds the change's **delta**
 specs into the target's **living** capability specs so the repository always answers
 "what does this capability do now?" — the archive step from
-[ADR-006](../../../docs/decisions/ADR-006-openspec-vs-speckit-spec-generation.md) and
-[docs/SPEC_GENERATION_MODEL.md](../../../docs/SPEC_GENERATION_MODEL.md).
+`docs/decisions/ADR-006-openspec-vs-speckit-spec-generation.md` (AI-SDLC toolkit, not in this repo) and
+`docs/SPEC_GENERATION_MODEL.md` (AI-SDLC toolkit, not in this repo).
 
 Only `service-change` / `capability-change` work is archived. `ticket-feature` work
 has no living-spec merge and is not archived here.

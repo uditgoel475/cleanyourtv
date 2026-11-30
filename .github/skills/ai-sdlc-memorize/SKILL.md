@@ -669,8 +669,8 @@ Next steps:
 - **Hotspot churn requires git history.** Do not invent churn data; run the git command or skip the section.
 - **A delegated report is a lead, not a finding.** If a subagent gathered the facts, re-derive every
   number and every convention yourself before writing it down — the same rule
-  [`/ai-sdlc/subagent`](./subagent.md) applies to implementer output, and
-  [`/ai-sdlc/verify`](./verify.md) to completion claims. Summaries smooth measurements into
+  [`/ai-sdlc/subagent`](../ai-sdlc-subagent/SKILL.md) applies to implementer output, and
+  [`/ai-sdlc/verify`](../ai-sdlc-verify/SKILL.md) to completion claims. Summaries smooth measurements into
   impressions; that is exactly what memory must not contain.
 - **Keep memory files concise.** Each file should be scannable in 60 seconds. Use tables, not prose paragraphs.
 

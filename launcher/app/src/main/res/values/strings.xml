@@ -58,7 +58,8 @@
     <string name="wallpaper_next" translatable="false">Next wallpaper</string>
     <string name="wallpaper_state">Wallpaper: %1$s</string>
     <string name="wallpaper_slider_state">Wallpaper arrows: %1$s</string>
-    <string name="rotation_state">Change wallpaper every %1$d min</string>
+    <string name="rotation_state">Wallpaper changes: %1$s</string>
+    <string name="rotation_every">every %1$d min</string>
     <string name="greeting_name_label">Greeting name</string>
     <string name="greeting_name_state">Greeting name: %1$s</string>
     <string name="wallpaper_none">None</string>

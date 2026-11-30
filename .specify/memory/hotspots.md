@@ -53,7 +53,7 @@ Java and Python: `(Get-Content).Count` (all lines). Shell scripts: non-blank lin
 - TODO/FIXME/HACK/XXX: 0 in `launcher/app/src/main/java`, `tools/*.py` and `tests/*.py` (case-sensitive `\b(TODO|FIXME|HACK|XXX)\b`). A case-insensitive search gives false hits ("swapIntoDock", "tvvibehack", "todo" variable in `check.py`).
 - `MainActivity.java` is a 3546-line God class with many `private` fields toggled by config keys.
 - Safety regex `CORE_RE`/`CORE_OK` is copied into `disable.sh`, `disable.ps1` and `recovery.py`; drift is only caught by `tests/test_core_packages.py`.
-- 5 tracked scripts sit inside list folders (`examples/anker-nebula-d2426/{build-and-install.sh,restore.sh}`, `examples/epson-ls800/restore.sh`, `examples/tcl-43c645/{build-and-install.sh,restore.sh}`) against the current rule; do not copy them.
+- Scripts inside list folders are against the current rule (AGENTS.md, Hard rules); upstream has since removed the ones that were there. Do not add any.
 - Coverage is not measured anywhere (see `test-conventions.md`).
 - Every shell script has a PowerShell twin that CI cannot run (CI has no PowerShell).
 

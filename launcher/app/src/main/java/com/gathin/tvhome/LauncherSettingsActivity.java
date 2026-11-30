@@ -384,7 +384,8 @@ public final class LauncherSettingsActivity extends Activity {
         openOnStartChoice.setText(getString(R.string.open_on_start_state, openOnStartLabel()));
         sliderChoice.setText(getString(R.string.wallpaper_slider_state,
                 getString(wallpaperSlider ? R.string.on : R.string.off)));
-        rotationChoice.setText(getString(R.string.rotation_state, rotationMinutes));
+        rotationChoice.setText(getString(R.string.rotation_state,
+                getString(R.string.rotation_every, rotationMinutes)));
         greetingNameChoice.setText(getString(R.string.greeting_name_state,
                 greetingName.isEmpty() ? getString(R.string.off) : greetingName));
         followThemeChoice.setSelected(!hasOnTvChoices());

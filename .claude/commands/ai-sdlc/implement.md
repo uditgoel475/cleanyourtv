@@ -27,8 +27,8 @@ reject (`fireEvent`, `as unknown as`, per-row DB writes, new files in `utils/`).
 
 Checked after the spec is loaded, **before** the first TDD cycle. This is the second
 readiness gate from
-[ADR-006](./../../../docs/decisions/ADR-006-openspec-vs-speckit-spec-generation.md) and
-[docs/SPEC_GENERATION_MODEL.md](./../../../docs/SPEC_GENERATION_MODEL.md) §5. STOP and
+`docs/decisions/ADR-006-openspec-vs-speckit-spec-generation.md` (AI-SDLC toolkit, not in this repo) and
+`docs/SPEC_GENERATION_MODEL.md` (AI-SDLC toolkit, not in this repo) §5. STOP and
 route the fix to the **spec-refinement phase** (re-run `/ai-sdlc/generate-spec` or edit
 the spec) if any of the following holds:
 

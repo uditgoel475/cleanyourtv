@@ -16,7 +16,7 @@ Validate that `$SPEC_DIR/spec.md` is complete and constitution-compliant.
 ### Mandatory Sections
 
 Gate on the required-heading set in
-[`/ai-sdlc/generate-spec` §5d](./../ai-sdlc/generate-spec.md) — the two must never
+[`/ai-sdlc/generate-spec` §5d](../ai-sdlc-generate-spec/SKILL.md) — the two must never
 disagree. A section that does not apply must still be present with an `N/A — <reason>` body.
 
 - [ ] Every required heading from §5d is present
