@@ -1,16 +1,24 @@
 package com.gathin.tvhome;
 
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * The panel the remote's Settings button opens when {@code settings_key_panel} is on (HomeKeyService):
@@ -47,6 +55,7 @@ public final class QuickSettingsActivity extends Activity {
         addRow(rows, R.drawable.ic_wifi, R.string.quick_network, 0, SystemSettings.intent(this, Settings.ACTION_WIFI_SETTINGS));
         addRow(rows, R.drawable.ic_apps, R.string.quick_apps, R.string.quick_apps_hint,
                 SystemSettings.intent(this, Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS));
+        if (Config.load(this).quickFreeMemory) addFreeMemory(rows);
         addPlayStore(rows);
         // Through Home, so it rebuilds with the new choices when Launcher settings closes.
         addRow(rows, R.drawable.ic_home_settings, R.string.launcher_settings, 0,
@@ -68,6 +77,60 @@ public final class QuickSettingsActivity extends Activity {
         super.onPause();
         finish();
         overridePendingTransition(0, 0);
+    }
+
+    /** quick_free_memory: the panel closes at once, and a toast says what came back a moment later. */
+    private void addFreeMemory(LinearLayout rows) {
+        addRow(rows, R.drawable.ic_apps, R.string.quick_free_memory, 0, null);
+        rows.getChildAt(rows.getChildCount() - 1).setOnClickListener(v -> {
+            Context app = getApplicationContext();
+            ActivityManager am = app.getSystemService(ActivityManager.class);
+            long before = available(am);
+            freeMemory(app, am);
+            // The kernel hands the pages back shortly after the processes go.
+            new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                long after = available(am);
+                Toast.makeText(app, app.getString(R.string.quick_free_memory_done,
+                        Math.max(0, after - before) >> 20, after >> 20), Toast.LENGTH_LONG).show();
+            }, 1500);
+            finish();
+        });
+    }
+
+    /**
+     * Ends the background processes of every app with a TV or phone launcher entry. killBackgroundProcesses only
+     * reaches processes Android already ranks as background (cached, previous app, plain services), so what is on
+     * screen, a player still heard and Home stay; the keyboard and apps with an accessibility service on are
+     * spared as well, since the remote's buttons can depend on them. A few dozen quick binder calls.
+     */
+    static void freeMemory(Context context, ActivityManager am) {
+        Set<String> skip = keptPackages(context.getPackageName(),
+                Settings.Secure.getString(context.getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD),
+                Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES));
+        for (String category : new String[] {Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER}) {
+            for (ResolveInfo ri : context.getPackageManager()
+                    .queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(category), 0)) {
+                if (skip.add(ri.activityInfo.packageName)) am.killBackgroundProcesses(ri.activityInfo.packageName);
+            }
+        }
+    }
+
+    /** Home itself, the keyboard's package and every package with an enabled accessibility service. */
+    static Set<String> keptPackages(String self, String inputMethod, String accessibility) {
+        Set<String> keep = new HashSet<>();
+        keep.add(self);
+        String names = (inputMethod == null ? "" : inputMethod) + ":" + (accessibility == null ? "" : accessibility);
+        for (String entry : names.split(":")) {
+            int slash = entry.indexOf('/');
+            if (slash > 0) keep.add(entry.substring(0, slash));
+        }
+        return keep;
+    }
+
+    private static long available(ActivityManager am) {
+        ActivityManager.MemoryInfo info = new ActivityManager.MemoryInfo();
+        am.getMemoryInfo(info);
+        return info.availMem;
     }
 
     /** The Play Store's TV entry, with its own logo; no row when it is missing or disabled. */

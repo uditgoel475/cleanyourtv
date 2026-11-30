@@ -198,6 +198,12 @@
          the same task before the helper sees the press, so Settings stacked on it and Back landed there (Skyworth
          2K NSTV, Google TV 14). Also "settings_key_clear_task" in a theme's config.json. -->
     <bool name="settings_key_clear_task">false</bool>
+    <!-- The quick settings panel gets a Free up memory row: it ends the background processes of every app with a
+         TV or phone launcher entry (Android's killBackgroundProcesses), so they start fresh when opened next, and
+         says how much memory came back. It never touches what is on screen or playing, Home, the keyboard or an
+         app with an accessibility service on. Can also be set with "quick_free_memory": true in a theme's
+         config.json. Off by default. -->
+    <bool name="quick_free_memory">false</bool>
 
     <!-- A force stop of the launcher (Settings, a cleaner app, am force-stop) takes HomeKeyService and InputKeyService
          off the enabled list. true: Home puts the helpers that were running back when it starts; one turned off in

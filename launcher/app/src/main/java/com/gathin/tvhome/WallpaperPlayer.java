@@ -391,7 +391,7 @@ final class WallpaperPlayer {
 
     private void createArrowControls() {
         previousButton = makeArrow(R.drawable.ic_wallpaper_left, R.string.wallpaper_previous, -1);
-        nextButton = makeArrow(R.drawable.ic_wallpaper_right, R.string.wallpaper_next, 1);
+        nextButton = makeArrow(R.drawable.ic_wallpaper_left, R.string.wallpaper_next, 1);
         previousButton.setId(View.generateViewId());
         nextButton.setId(View.generateViewId());
         previousButton.setNextFocusUpId(R.id.btnInputs);
@@ -413,6 +413,7 @@ final class WallpaperPlayer {
     private ImageButton makeArrow(int icon, int description, int direction) {
         ImageButton button = new ImageButton(context);
         button.setImageResource(icon);
+        if (direction > 0) button.setRotation(180);   // the same arrow, turned round: one drawable less
         button.setColorFilter(Color.WHITE);
         button.setScaleType(ImageView.ScaleType.CENTER);
         button.setPadding(dp(10), dp(10), dp(10), dp(10));

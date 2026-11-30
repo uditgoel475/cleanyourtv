@@ -35,6 +35,7 @@ rule sit on its wanted list until a screenshot arrives.
 | `seasonal_skin` | <img src="../themes/halloween/screenshot.jpg" width="320" alt="seasonal_skin on a TV"> |
 | `settings_key_panel` | <img src="quick-settings-panel.jpg" width="320" alt="settings_key_panel on a TV"> |
 | `settings_button_panel` | <img src="switches/settings_button_panel.jpg" width="320" alt="settings_button_panel on a TV"> |
+| `quick_free_memory` | <img src="switches/quick_free_memory.jpg" width="320" alt="quick_free_memory on a TV"> |
 | `greeting_below_clock` | <img src="switches/greeting_below_clock.jpg" width="320" alt="greeting_below_clock on a TV"> |
 | `back_to_first_app` | <img src="switches/back_to_first_app.jpg" width="320" alt="back_to_first_app on a TV"> |
 | `home_idle_clock_minutes` | <img src="clock-screensaver.png" width="320" alt="home_idle_clock_minutes on a TV"> |
