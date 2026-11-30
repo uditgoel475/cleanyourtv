@@ -249,7 +249,7 @@ When you apply a theme, its collection replaces the one already on the TV. Use f
 only letters, digits, underscores, dots and hyphens, with no two dots in a row; the theme scripts refuse
 any other name before they change anything on the TV. Images can come from any source; check that you
 have permission to use them. The launcher considers
-up to 100 nonempty images, at most 10 MB each, skips unreadable files and keeps the last good background.
+up to 200 nonempty images (100 before this fork), at most 10 MB each, skips unreadable files and keeps the last good background.
 An empty collection falls back to `wallpaper.jpg`, or the background colour if no image is available.
 `"wallpaper": false` disables both single-image and collection backgrounds.
 

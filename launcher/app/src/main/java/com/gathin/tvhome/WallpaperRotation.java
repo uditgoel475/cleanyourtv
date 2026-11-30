@@ -18,6 +18,9 @@ final class WallpaperRotation {
         return ORDER_SEQUENTIAL.equals(order) || ORDER_SHUFFLE.equals(order);
     }
 
+    /** Pictures read from a collection, in name order. Only names are listed; three at most are decoded. */
+    static final int MAX_IMAGES = 200;
+
     static List<File> images(File directory) {
         List<File> result = new ArrayList<>();
         File[] entries = directory == null ? null : directory.listFiles();
@@ -29,7 +32,7 @@ final class WallpaperRotation {
                     && (name.endsWith(".jpg") || name.endsWith(".jpeg")
                     || name.endsWith(".png") || name.endsWith(".webp"))) {
                 result.add(entry);
-                if (result.size() == 100) break;
+                if (result.size() == MAX_IMAGES) break;
             }
         }
         return result;
