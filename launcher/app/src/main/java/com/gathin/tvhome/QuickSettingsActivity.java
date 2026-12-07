@@ -55,7 +55,9 @@ public final class QuickSettingsActivity extends Activity {
         addRow(rows, R.drawable.ic_wifi, R.string.quick_network, 0, SystemSettings.intent(this, Settings.ACTION_WIFI_SETTINGS));
         addRow(rows, R.drawable.ic_apps, R.string.quick_apps, R.string.quick_apps_hint,
                 SystemSettings.intent(this, Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS));
-        if (Config.load(this).quickFreeMemory) addFreeMemory(rows);
+        Config cfg = Config.load(this);
+        if (cfg.quickFreeMemory) addFreeMemory(rows);
+        addAppAlert(rows, cfg.quickAppAlert);
         addPlayStore(rows);
         // Through Home, so it rebuilds with the new choices when Launcher settings closes.
         addRow(rows, R.drawable.ic_home_settings, R.string.launcher_settings, 0,
@@ -133,6 +135,35 @@ public final class QuickSettingsActivity extends Activity {
         return info.availMem;
     }
 
+    /**
+     * quick_app_alert: a "PatchWall is back" row while that app is on, opening its App info page. Only a system app may
+     * disable another, and Android TV Settings hides Disable for any app that can be Home, so a revived stock
+     * launcher is disabled again over ADB; the row is there so its return gets noticed. No row while it is off.
+     */
+    private void addAppAlert(LinearLayout rows, String pkg) {
+        if (pkg.isEmpty()) return;
+        PackageManager pm = getPackageManager();
+        CharSequence label;
+        try {
+            if (isOff(pm.getApplicationEnabledSetting(pkg))) return;
+            android.content.pm.ApplicationInfo app = pm.getApplicationInfo(pkg, 0);
+            if (!app.enabled) return;
+            label = pm.getApplicationLabel(app);
+        } catch (IllegalArgumentException | PackageManager.NameNotFoundException e) {
+            return;   // not installed, or hidden from this app by package visibility
+        }
+        Intent info = SystemSettings.appInfo(this, pkg);
+        if (info == null) return;
+        addRow(rows, R.drawable.ic_apps, getString(R.string.quick_app_alert_label, label), 0, info);
+    }
+
+    /** An enabled setting that means the user, or the firmware, has turned the app off. */
+    static boolean isOff(int enabledSetting) {
+        return enabledSetting == PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                || enabledSetting == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER
+                || enabledSetting == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED;
+    }
+
     /** The Play Store's TV entry, with its own logo; no row when it is missing or disabled. */
     private void addPlayStore(LinearLayout rows) {
         PackageManager pm = getPackageManager();
@@ -150,6 +181,10 @@ public final class QuickSettingsActivity extends Activity {
     }
 
     private void addRow(LinearLayout rows, int icon, int title, int status, Intent target) {
+        addRow(rows, icon, getString(title), status, target);
+    }
+
+    private void addRow(LinearLayout rows, int icon, CharSequence title, int status, Intent target) {
         View row = getLayoutInflater().inflate(R.layout.item_input, rows, false);
         ((ImageView) row.findViewById(R.id.icon)).setImageResource(icon);
         ((TextView) row.findViewById(R.id.title)).setText(title);

@@ -94,6 +94,10 @@
     <string-array name="app_banners">
     </string-array>
 
+    <!-- A USB drive is storage, not a TV input, so Android's input list never has it. Name an app here (Xiaomi:
+         com.xiaomi.mitv.mediaexplorer) and each mounted USB drive gets an Inputs row, "TOSHIBA · USB", that opens
+         it. Can also be set with "inputs_usb_app" in a theme's config.json. Empty: no row. -->
+    <string name="inputs_usb_app" translatable="false"></string>
     <!-- TVs with no TvInputManager have no HDMI list to read, but their own source-selection panel
          still switches inputs (TCL Android TV 9 again). When nothing could be listed, the Inputs menu
          offers one row that starts this service: component first, then action. The component can also be an
@@ -204,6 +208,12 @@
          app with an accessibility service on. Can also be set with "quick_free_memory": true in a theme's
          config.json. Off by default. -->
     <bool name="quick_free_memory">false</bool>
+    <!-- While this app is enabled, the quick settings panel gets a "<app> is back" row under Free up memory, so a
+         firmware update that revived it (Xiaomi PatchWall: com.mitv.tvhome.atv) gets noticed. The row opens its App
+         info page. Android TV hides Disable there for any app that can be Home, so a stock launcher is disabled again
+         over ADB (pm disable-user). No row while it is off. Can also be set with "quick_app_alert" in a theme's
+         config.json. Empty: no row. -->
+    <string name="quick_app_alert" translatable="false"></string>
 
     <!-- A force stop of the launcher (Settings, a cleaner app, am force-stop) takes HomeKeyService and InputKeyService
          off the enabled list. true: Home puts the helpers that were running back when it starts; one turned off in

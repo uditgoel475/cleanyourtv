@@ -212,6 +212,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private boolean showStats;
     /** config.xml inputs_connected_only: the Inputs menu lists only connected inputs, the rest behind "More inputs". */
     private boolean inputsConnectedOnly;
+    /** inputs_usb_app: the app a mounted USB drive's Inputs row opens; empty: no row. */
+    private String inputsUsbApp = "";
     /** config.xml inputs_cec_state_only: only CEC device rows show a connection state, bare HDMI ports none. */
     private boolean inputsCecStateOnly;
     private boolean shamsi;
@@ -599,6 +601,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         rotationStart = SystemClock.elapsedRealtime();
         showStats = cfg.showStats;
         inputsConnectedOnly = cfg.inputsConnectedOnly;
+        inputsUsbApp = cfg.inputsUsbApp;
         inputsCecStateOnly = cfg.inputsCecStateOnly;
         shamsi = cfg.shamsiDate;
         lunarDate = findViewById(R.id.lunarDate);
@@ -3701,6 +3704,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // Nothing to list where there is no TvInputManager: the TV's own source panel switches inputs.
         if (rows.getChildCount() == 0 && !sourcePanelService.isEmpty()) {
             addInputRow(rows, popup, R.drawable.ic_input, getString(R.string.inputs), -1, this::openSourcePanel);
+        }
+        // inputs_usb_app: each mounted USB drive, after the ports and before Live TV, opening the media app.
+        Intent usbApp = inputsUsbApp.isEmpty() ? null : getPackageManager().getLeanbackLaunchIntentForPackage(inputsUsbApp);
+        if (usbApp == null && !inputsUsbApp.isEmpty()) usbApp = getPackageManager().getLaunchIntentForPackage(inputsUsbApp);
+        if (usbApp != null) {
+            final Intent usbIntent = usbApp;
+            List<String> drives = UsbDrives.mounted(this);
+            if (!drives.isEmpty() && rows.getChildCount() > 0) addSeparator(rows);
+            for (String drive : drives) addInputRow(rows, popup, R.drawable.ic_usb, drive, -1, () -> open(usbIntent));
         }
         Intent liveTv = liveTvIntent();
         if (liveTv != null && tunerId != null) {

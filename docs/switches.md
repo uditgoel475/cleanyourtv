@@ -36,6 +36,7 @@ rule sit on its wanted list until a screenshot arrives.
 | `settings_key_panel` | <img src="quick-settings-panel.jpg" width="320" alt="settings_key_panel on a TV"> |
 | `settings_button_panel` | <img src="switches/settings_button_panel.jpg" width="320" alt="settings_button_panel on a TV"> |
 | `quick_free_memory` | <img src="switches/quick_free_memory.jpg" width="320" alt="quick_free_memory on a TV"> |
+| `quick_app_alert` | <img src="switches/quick_app_alert.jpg" width="320" alt="quick_app_alert on a TV"> |
 | `greeting_below_clock` | <img src="switches/greeting_below_clock.jpg" width="320" alt="greeting_below_clock on a TV"> |
 | `back_to_first_app` | <img src="switches/back_to_first_app.jpg" width="320" alt="back_to_first_app on a TV"> |
 | `home_idle_clock_minutes` | <img src="clock-screensaver.png" width="320" alt="home_idle_clock_minutes on a TV"> |
@@ -70,6 +71,7 @@ rule sit on its wanted list until a screenshot arrives.
 | `icon_only_vpn` | <img src="switches/icon_only_vpn.jpg" width="320" alt="icon_only_vpn with no VPN up: an open lock on the plain round button, between Wi-Fi and Settings"> <img src="switches/icon_only_vpn_on.jpg" width="320" alt="icon_only_vpn with a VPN up: the closed lock in a green outline, focus on a tile"> |
 | `power_on_home_always` | <img src="switches/power_on_home_always.jpg" width="320" alt="power_on_home_always on a TV"> |
 | `inputs_connected_only` | <img src="switches/inputs_connected_only.jpg" width="320" alt="inputs_connected_only on a TV"> |
+| `inputs_usb_app` | <img src="switches/inputs_usb_app.jpg" width="320" alt="inputs_usb_app on a TV"> |
 | `inputs_cec_state_only` | <img src="switches/inputs_cec_state_only.jpg" width="320" alt="inputs_cec_state_only: Steam Deck · HDMI 1 Connected, the bare HDMI 2 with no state, on a TV"> |
 | `icon_tiles` | <img src="switches/icon_tiles.jpg" width="320" alt="icon_tiles: an app drawn from its icon in the grid on a TV"> |
 | `game_day` | <img src="switches/game_day.jpg" width="320" alt="game_day: Minnesota Vikings at Detroit Lions, Kickoff in 5d 13h, with four dots, under the clock on a TV"> |
